@@ -45,4 +45,4 @@ The current hero uses an original flat two-track exhibit. Both tracks move their
 
 ### Hosted component
 
-The live exhibit uses Originkit’s [Curved Marquee](https://www.originkit.dev/components/curvedmarquee) for the closing research-topic ticker, with study-specific text and the original animation implementation. It is shipped with the hosted application under the [Originkit license](https://www.originkit.dev/docs/licensing); the component source and compiled vendor modules are not redistributed in this repository. The underlying study and controls work independently. Reduced-motion users get a static fallback.
+The live exhibit uses Originkit’s [Curved Marquee](https://www.originkit.dev/components/curvedmarquee) for the opening research-topic ticker, directly under the title, with study-specific text and the original animation implementation. It is shipped with the hosted application under the [Originkit license](https://www.originkit.dev/docs/licensing); the component source and compiled vendor modules are not redistributed in this repository. The underlying study and controls work independently. Reduced-motion users get a static fallback.
