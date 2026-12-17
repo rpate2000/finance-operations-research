@@ -41,3 +41,8 @@ The research page uses a static adaptation of Themefisher Bigspring Light Astroâ
 ### Night Rail edition
 
 The current hero uses an original flat two-track exhibit. Both tracks move their value-date markers when the scenario changes. The lower article retains the earlier Bigspring-derived content sections and the original Tabler artwork; their notices are included. The hero intentionally differs from the upstream template. Reduced-motion mode disables animated marker travel.
+
+
+### Hosted component
+
+The live exhibit uses Originkitâ€™s [Curved Marquee](https://www.originkit.dev/components/curvedmarquee) for the closing research-topic ticker, with study-specific text and the original animation implementation. It is shipped with the hosted application under the [Originkit license](https://www.originkit.dev/docs/licensing); the component source and compiled vendor modules are not redistributed in this repository. The underlying study and controls work independently. Reduced-motion users get a static fallback.

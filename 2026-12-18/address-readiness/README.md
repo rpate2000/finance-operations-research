@@ -28,3 +28,8 @@ Separate evidence chasing from the executable queue. Where face value matters mo
 ## Reproduce and explore
 
 Run `node test.cjs`. Serve this folder with `python -m http.server 8000`, then open `http://localhost:8000/`. Change analyst minutes, segment, evidence and policy, then compare both rankings. The interface uses the case-study visual direction from [Automark](https://github.com/themefisher/automark-astro), found on [Templens](https://templens.com/astro/automark_free_astro). The genuine particle module is copied unchanged from upstream commit `e409241d4252a27ca29f41dcc8cdace695a1a220` under [MIT](AUTOMARK-LICENSE.txt). The site's hero and client-info tiles are adapted to standalone HTML; no marketing assets, tracking or integrations are imported. The research logic and exhibit controls are original.
+
+
+### Hosted component
+
+The live exhibit uses Originkit’s [Popcorn Text](https://www.originkit.dev/components/popcorn-text) for the comparison heading, with study-specific text and the original animation implementation. It is shipped with the hosted application under the [Originkit license](https://www.originkit.dev/docs/licensing); the component source and compiled vendor modules are not redistributed in this repository. The underlying study and controls work independently. Reduced-motion users get a static fallback.
