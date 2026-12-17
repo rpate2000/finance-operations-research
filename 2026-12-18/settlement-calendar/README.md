@@ -35,3 +35,7 @@ Run `node test.cjs` for deterministic date, currency, cash and cost assertions. 
 The study does not model actual holiday calendars, FX spot conventions, settlement eligibility, cutoffs, partial settlements, borrow limits, FX quotes or regulatory obligations. D0–D2 are consecutive calendar days by construction; costs are sensitivity illustrations, not pricing or advice. No employer, client or production data is used.
 
 Design direction: the light editorial framing draws on [Originkit’s Artbox catalog entry](https://www.originkit.dev/templates); all demo code and styling are original, with no template files imported.
+
+## Exhibit design and reuse
+
+The research page uses a static adaptation of Themefisher Bigspring Light Astro’s centered hero and three-card feature section, preserving its teal, white, and mint tokens, and adding an original scenario exhibit. The template is listed in [Templens](https://templens.com/astro/bigspring-light_free_astro); upstream [MIT license](https://github.com/themefisher/bigspring-light-astro/blob/main/LICENSE) is included in assets. [Tabler Icons](https://github.com/tabler/tabler-icons) SVGs are unchanged and MIT-licensed; notice included. No Originkit component source is redistributed.
