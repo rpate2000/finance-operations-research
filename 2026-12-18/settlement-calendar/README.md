@@ -39,3 +39,7 @@ Design direction: the light editorial framing draws on [Originkit’s Artbox cat
 ## Exhibit design and reuse
 
 The research page uses a static adaptation of Themefisher Bigspring Light Astro’s centered hero and three-card feature section, preserving its teal, white, and mint tokens, and adding an original scenario exhibit. The template is listed in [Templens](https://templens.com/astro/bigspring-light_free_astro); upstream [MIT license](https://github.com/themefisher/bigspring-light-astro/blob/main/LICENSE) is included in assets. [Tabler Icons](https://github.com/tabler/tabler-icons) SVGs are unchanged and MIT-licensed; notice included. No Originkit component source is redistributed.
+
+### Night Rail edition
+
+The current hero is an original CSS 3D exhibit. Two elevated rails move their value-date markers on every scenario change. The lower article retains the earlier Bigspring-derived content sections and the original Tabler artwork; their notices are included. The hero intentionally differs from the upstream template. Reduced-motion mode disables drift and marker travel.
