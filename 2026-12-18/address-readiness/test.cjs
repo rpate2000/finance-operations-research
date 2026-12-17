@@ -25,7 +25,7 @@ dom.cohort.value='Retail';dom.cohort.on.change();
 assert.match(dom.change.textContent,/Scope change/);
 dom.budget.value='0';dom.budget.on.input();
 assert.match(dom.rows.innerHTML,/No cases scheduled/);
-dom.budget.value='180';dom.cohort.value='all';dom.policy.value='exposure';dom.scenario.on.reset();
+let prevented=false;dom.scenario.on.reset({preventDefault(){prevented=true}});assert.equal(prevented,true);assert.equal(dom.budget.value,'180');assert.equal(dom.cohort.value,'all');assert.equal(dom.policy.value,'exposure');
 assert.match(dom.change.textContent,/Reset baseline/);
 assert.match(dom.metrics.innerHTML,/\$17,457,000/);
 console.log('UI fixture confirms combined changes, empty evidence view, and reset.');
