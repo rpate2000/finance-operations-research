@@ -29,3 +29,11 @@ let prevented=false;dom.scenario.on.reset({preventDefault(){prevented=true}});as
 assert.match(dom.change.textContent,/Reset baseline/);
 assert.match(dom.metrics.innerHTML,/\$17,457,000/);
 console.log('UI fixture confirms combined changes, empty evidence view, and reset.');
+const {frame}=require('./replay.js');
+for(const policy of ['exposure','volume'])for(const cohort of ['all','Retail','Institutional','Commercial'])for(const budget of [0,55,180,600])for(const evidence of [false,true]){
+ const p=plan({policy,cohort,budget,evidence}); let prev=frame(p,0);
+ assert.deepEqual(prev,{count:0,minutes:0,usd:0,payments:0,case:null});
+ p.picked.forEach((job,i)=>{let next=frame(p,i+1);assert.deepEqual([next.minutes-prev.minutes,next.usd-prev.usd,next.payments-prev.payments,next.case.id],[job.minutes,job.usd,job.payments,job.id]);prev=next});
+ assert.deepEqual([prev.minutes,prev.usd,prev.payments],[p.used,p.usd,p.payments]);
+}
+console.log('64 replay configurations agree with every selected case, exact endpoints and zero states.');

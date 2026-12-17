@@ -9,6 +9,7 @@ function render(label='Baseline',kind='all segments, 180 minutes, verified evide
  el('compare').innerHTML=['exposure','volume'].map((p,i)=>{let a=AddressStudy.plan({...s,policy:p}), total=a.usd+a.uncovered;return '<div><strong>'+['Value-first','Volume-first'][i]+': '+usd(a.usd)+'</strong> · '+a.payments+' payments<div class="track" aria-hidden="true"><div class="bar '+(i?'v':'')+'" style="width:'+(total?100*a.usd/total:0)+'%"></div></div></div>';}).join('');
  el('rows').innerHTML=r.picked.map(j=>'<tr><th scope="row">'+j.id+'</th><td>'+j.cohort+'</td><td>'+j.minutes+'</td><td>'+j.payments+'</td><td>'+usd(j.usd)+'</td></tr>').join('')||'<tr><td colspan="5">No cases scheduled under these assumptions.</td></tr>';
  previous=r;
+ if(typeof AddressReplay!=='undefined') AddressReplay.scenario(s);
 }
 const labels={budget:'Analyst minutes',cohort:'Segment',policy:'Queue rule',evidence:'Missing evidence received'};
 for(const [id,label] of Object.entries(labels))el(id).addEventListener(id==='budget'?'input':'change',()=>render(label,id==='cohort'?'Scope change; populations can differ':'Scenario assumption'));

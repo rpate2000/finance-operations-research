@@ -6,6 +6,7 @@ function update(e){
  const m=CalendarStudy.study(i,v,a,r,b), curr={...m,v};
  document.querySelector('#change').textContent=!prev?'Baseline: security D'+m.value+', joint FX D'+m.joint+', '+m.gapDays+' funding-gap day(s).':e?.type==='reset'?'Baseline restored: security D'+m.value+', joint FX D'+m.joint+'.':(e.target.name==='fixture'||e.target.name==='venue'?'Scope':'Scenario')+' · Security D'+prev.value+' → D'+m.value+'; joint FX D'+prev.joint+' → D'+m.joint+'; funding gap '+prev.gapDays+' → '+m.gapDays+' day(s)'+(prev.v===v?'; unfunded amount '+fn(prev.unfunded)+' → '+fn(m.unfunded)+' '+(v==='CA'?'CAD':'USD'):'; currency changed, amounts are not comparable')+'.';
  prev=curr;
+ globalThis.CalendarReplay?.sync({m,amount:a,v,days:CalendarStudy.fixtures[i].day},e?.type==='reset');
  const drawRail=(id,day)=>{const mark=document.getElementById(id);mark.style.setProperty('--at',(day*50)+'%');mark.firstElementChild.textContent='D'+day;};
  drawRail('rail-security',m.value);drawRail('rail-fx',m.joint);
  document.getElementById('rail-gap').textContent=m.gapDays+' day'+(m.gapDays===1?'':'s');

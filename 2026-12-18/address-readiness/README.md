@@ -33,3 +33,5 @@ Run `node test.cjs`. Serve this folder with `python -m http.server 8000`, then o
 ### Hosted component
 
 The live exhibit uses Originkit’s [Popcorn Text](https://www.originkit.dev/components/popcorn-text) for the opening question, directly under the title, with a replay button, with study-specific text and the original animation implementation. It is shipped with the hosted application under the [Originkit license](https://www.originkit.dev/docs/licensing); the component source and compiled vendor modules are not redistributed in this repository. The underlying study and controls work independently. Reduced-motion users get a static fallback.
+
+The two-dimensional **policy replay** uses the same planner as the totals above it. Play, pause, rewind or step either direction through the same accepted-case rank in both lanes. Live cumulative minutes, face value, payment counts and differences agree with the comparison at the final step. Changes to the main study knobs restart the replay. Play is opt-in, hidden-tab playback pauses, and reduced-motion suppresses visual tweening.
