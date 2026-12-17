@@ -12,5 +12,9 @@ function render(label='Baseline',kind='all segments, 180 minutes, verified evide
 }
 const labels={budget:'Analyst minutes',cohort:'Segment',policy:'Queue rule',evidence:'Missing evidence received'};
 for(const [id,label] of Object.entries(labels))el(id).addEventListener(id==='budget'?'input':'change',()=>render(label,id==='cohort'?'Scope change; populations can differ':'Scenario assumption'));
-el('scenario').addEventListener('reset',()=>queueMicrotask(()=>render('Reset baseline','Default scope and assumptions restored')));
+el('scenario').addEventListener('reset', event=>{
+ event.preventDefault();
+ el('budget').value='180'; el('cohort').value='all'; el('policy').value='exposure'; el('evidence').checked=false;
+ render('Reset baseline','Default scope and assumptions restored');
+});
 render();
