@@ -28,5 +28,3 @@ Separate evidence chasing from the executable queue. Where face value matters mo
 ## Reproduce and explore
 
 Run `node test.cjs`. Serve this folder with `python -m http.server 8000`, then open `http://localhost:8000/`. Change analyst minutes, segment, evidence and policy, then compare both rankings. The interface uses the case-study visual direction from [Automark](https://github.com/themefisher/automark-astro), found on [Templens](https://templens.com/astro/automark_free_astro). The genuine particle module is copied unchanged from upstream commit `e409241d4252a27ca29f41dcc8cdace695a1a220` under [MIT](AUTOMARK-LICENSE.txt). The site's hero and client-info tiles are adapted to standalone HTML; no marketing assets, tracking or integrations are imported. The research logic and exhibit controls are original.
-
-The exhibit also has an original animated CSS 3D address stack. Its three separate layers are positioned in depth and rotate with perspective. It pauses offscreen and honors reduced-motion preferences. This original graphic is distinct from the unchanged Automark backdrop effect.

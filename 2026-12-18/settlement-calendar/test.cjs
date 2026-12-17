@@ -18,4 +18,4 @@ const rail=(s,j,g)=>assert.deepEqual([els['rail-security'].style['--at'],els['ra
 rail('50%','100%','1 day');
 f.elements.fixture.value='2';state.update({type:'input',target:f.elements.fixture});rail('50%','50%','0 days');assert.match(els.change.textContent,/0 day/);
 f.elements.fixture.value='0';state.update({type:'reset'});rail('50%','100%','1 day');assert.match(els.change.textContent,/Baseline restored/);
-console.log('3D rail parity verified: baseline, aligned fixture, reset');
+console.log('Calendar strip parity verified: baseline, aligned fixture, reset');
