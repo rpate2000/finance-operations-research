@@ -4,6 +4,8 @@ Short sourced studies with interactive decision exhibits. Regulatory and industr
 
 | Published (IST) | Study | Decision | Open |
 |---|---|---|---|
+| 2026-12-19 | Dormant Account Reactivation | Separate branch routing from evidence completion delays. | [Research](2026-12-19/dormant-account-reactivation/README.md) · [Interactive exhibit](https://rydham-ops-dec19.vercel.app/dormant-account-reactivation/) |
+| 2026-12-19 | The Shared Dependency | Test whether an alternate processing route still depends on the same service. | [Research](2026-12-19/shared-dependency/README.md) · [Interactive exhibit](https://rydham-ops-dec19.vercel.app/shared-dependency/) |
 | 2026-12-18 | The Address Queue | Prioritize ISO 20022 address remediation by payment value or volume. | [Research](2026-12-18/address-readiness/README.md) · [Interactive exhibit](https://finance-ops-research.vercel.app/2026-12-18/address-readiness/) |
 | 2026-12-18 | The Missing Funding Day | Decide how to fund a trade when securities and FX calendars disagree. | [Research](2026-12-18/settlement-calendar/README.md) · [Interactive exhibit](https://finance-ops-research.vercel.app/2026-12-18/settlement-calendar/) |
 

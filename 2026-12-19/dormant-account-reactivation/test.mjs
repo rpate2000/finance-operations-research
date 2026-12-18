@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {simulate} from './model.mjs';
+const baseline=simulate(), gap=simulate(2,0), better=simulate(0,2);
+assert.deepEqual(baseline,simulate());
+assert.equal(baseline.reduce((a,r)=>a+r.complete.n+r.missing.n,0),6000);
+assert(baseline[2].complete.over>0);
+assert.equal(gap[2].complete.over,0);
+assert.equal(gap[2].missing.over,0);
+assert.equal(baseline[2].missing.over,better[2].missing.over);
+assert.equal(baseline[2].missing.sum-better[2].missing.sum,2*baseline[2].missing.n);
+assert.equal(baseline[0].complete.over,0);
+assert.equal(baseline[1].missing.over,0);
+assert.throws(()=>simulate(-1),RangeError);
+console.log("10 assertions passed", JSON.stringify(baseline));

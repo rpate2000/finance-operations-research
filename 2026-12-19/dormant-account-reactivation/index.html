@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dormant Account Reactivation | Research brief</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfbef;color:#122725;font:16px/1.6 system-ui}main{max-width:1000px;margin:auto;padding:28px clamp(14px,5vw,50px) 45px}header{padding:2rem 0;border-block:6px solid #163937}h1,h2,legend{font-family:Georgia,serif;line-height:1.05}h1{font-size:clamp(2.9rem,10vw,6rem);margin:.3em 0;letter-spacing:-.055em}h2{font-size:clamp(1.75rem,5vw,2.6rem)}p{max-width:73ch}a{color:#065758;text-decoration-thickness:2px}a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #065758;outline-offset:4px}.stamp{font:700 .83rem monospace;letter-spacing:.1em;text-transform:uppercase;color:#174944}.source{border-left:5px solid #407773;padding-inline-start:18px}.layout{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem}fieldset{border:1px solid #75938e;padding:12px;min-width:0;margin:0}legend{font-size:1.25rem}label{display:block;margin:.55rem 0}select,input{font:inherit;max-width:100%}select{padding:.35rem}.tablebox{min-width:0;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid #a8aaa0;padding:7px;text-align:left}th{line-height:1.2}.model{padding:1rem;border:1px solid #517975;background:#e0efe5}.note{font-size:.91rem}.bottom{border-top:2px solid #98a99d;margin-top:2rem}.result{font-weight:700}caption{text-align:left;font-weight:700;margin-bottom:8px}@media(max-width:640px){.layout{grid-template-columns:1fr}td,th{padding:6px 3px;font-size:.8rem}}
+</style>
+<main><header><p class="stamp">Operations research / India / Historical source comparison</p><h1>Dormant account<br>reactivation</h1><p>Does routing a complete request between branches add friction that better evidence collection alone cannot remove?</p></header>
+<section class="source"><h2>What the RBI documents say</h2>
+<p><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12589&amp;Mode=0">RBI, 1 January 2024, paragraphs 6.1–6.5</a> already provides for KYC updating at home and non-home branches. It describes second-level authorization and audit logs, and sets a processing window of three working days from receipt of a <strong>complete application</strong>.</p>
+<p><a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12864&amp;Mode=0">RBI, 12 June 2025, paragraph 4</a> replaces paragraph 6.1, retains all-branch KYC access, asks banks to endeavour to offer V-CIP and permits use of authorized Business Correspondents as prescribed in the applicable KYC direction. It does not newly introduce access at non-home branches.</p>
+<p class="note">Scoped comparison of the cited documents, not a current legal or compliance determination. This exhibit does not model V-CIP, correspondents, frozen accounts, claimants or unclaimed-deposit payouts.</p></section>
+<section><h2>Two clocks, one request</h2><p>Time from initial receipt captures the customer wait. Time after the application becomes complete captures processing. The fictional handoff always occurs after completeness; the model makes that timing assumption explicit.</p>
+<div class="model"><p class="stamp">Interactive exhibit · entirely synthetic</p><div class="layout"><fieldset><legend>Scenario inputs</legend><label for="cohort">Evidence at first receipt</label><select id="cohort"><option value="both">All requests</option><option value="complete">Complete</option><option value="missing">Missing evidence</option></select><label for="repair">Base evidence repair days: <output id="repairValue">2</output></label><input id="repair" type="range" min="0" max="5" value="2"><label for="handoff">Extra handoff days: <output id="handoffValue">2</output></label><input id="handoff" type="range" min="0" max="5" value="2"></fieldset><div class="tablebox"><table><caption>6,000 requests · model comparison</caption><thead><tr><th scope="col">Route</th><th scope="col">Requests</th><th scope="col">Avg. days from receipt</th><th scope="col">&gt;3 days after complete</th></tr></thead><tbody id="rows"></tbody></table></div></div><p class="result" id="result" aria-live="polite"></p><p class="note">All days are simulated working-day units, not dates. Counts/rates are not observations or compliance findings. The home handoff is a hypothetical internal delay, not an RBI requirement.</p></div></section>
+<section class="bottom"><h2>Operational takeaway</h2><p>Measure completeness and the transfer of ownership separately. If a fictional handoff adds time after a complete file is received, an intake checklist alone cannot reset or remove that delay. Test both levers before choosing which process step to investigate.</p><h2>What Changed</h2><p>Initial study: two dated primary-source rules summarized and a reproducible two-clock exhibit added. No bank data or real applications are used.</p></section></main>
+<script type="module">
+import {simulate} from './model.mjs';
+const get=id=>document.getElementById(id);
+function render(){
+ const repair=+get("repair").value, handoff=+get("handoff").value, cohort=get("cohort").value;
+ get("repairValue").value=repair;get("handoffValue").value=handoff;
+ const rows=simulate(repair,handoff).map(r=>{
+ const selected=cohort==="both"?[r.complete,r.missing]:[r[cohort]];
+ const [n,sum,over]=["n","sum","over"].map(k=>selected.reduce((a,o)=>a+o[k],0));
+ const tr=document.createElement("tr");
+ for(const [i,v] of [r.route,n.toLocaleString("en"),(sum/n).toFixed(2),over+" / "+n+" ("+(100*over/n).toFixed(1)+"%)"].entries()){
+ const cell=document.createElement(i?"td":"th");if(!i)cell.scope="row";cell.textContent=v;tr.append(cell);}
+ return {tr,n,over};
+ });
+ get("rows").replaceChildren(...rows.map(r=>r.tr));
+ const h=rows[2];get("result").textContent=h.over+" of "+h.n+" requests in the modeled handoff route took more than 3 working days after completeness.";
+}
+["cohort","repair","handoff"].forEach(id=>get(id).addEventListener("input",render));render();
+</script></html>
